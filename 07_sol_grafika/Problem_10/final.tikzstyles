@@ -1,0 +1,16 @@
+% Wspolne style TikZiT / TikZ dla skryptu Geometria analityczna.
+% Plik jest ladowany przez \input{final.tikzstyles}.
+\tikzset{
+  os/.style={-{Stealth[length=2.2mm]}, line width=0.7pt, draw=black!75},
+  wektor/.style={-{Stealth[length=2.8mm]}, line width=1.15pt, draw=blue!70!black},
+  wektorB/.style={-{Stealth[length=2.8mm]}, line width=1.15pt, draw=orange!85!black},
+  pomoc/.style={densely dashed, line width=0.65pt, draw=black!55},
+  punkt/.style={circle, fill=black, inner sep=1.5pt},
+  punktA/.style={circle, fill=blue!75!black, inner sep=1.7pt},
+  podpis/.style={font=\small, inner sep=1.5pt},
+  opis/.style={font=\footnotesize, text=black!80},
+  plaszczyzna/.style={fill=blue!8, draw=blue!45!black, line width=0.8pt},
+  siatka/.style={help lines, draw=black!13, line width=0.35pt},
+  figura/.style={line width=0.9pt, draw=blue!65!black, fill=blue!9},
+  zaznaczenie/.style={line width=1pt, draw=orange!85!black}
+}

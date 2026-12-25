@@ -1,0 +1,1184 @@
+% !TeX program = pdflatex
+% Skrypt na podstawie dostarczonej notatki HTML.
+% Zawiera 24 rysunki wektorowe w składni TikZ/TikZiT.
+% Wspolne style znajduja sie w final.tikzstyles; kod rysunkow jest osadzony w final.tex.
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,positioning,3d}
+\usepackage{float}
+\input{final.tikzstyles}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\geometry{left=25mm,right=25mm,top=22mm,bottom=22mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\norm}[1]{\left|#1\right|}
+\newcommand{\ihat}{\hat{\mathbf{i}}}
+\newcommand{\jhat}{\hat{\mathbf{j}}}
+\newcommand{\khat}{\hat{\mathbf{k}}}
+\newcommand{\proj}{\operatorname{proj}}
+\newtheoremstyle{dydaktyczny}{6pt}{6pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{dydaktyczny}
+\newtheorem{przyklad}{Przykład}[section]
+
+\title{\textbf{Geometria analityczna}\\[3pt]\large Układ kartezjański i rachunek wektorowy}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{center}
+\small Skrypt dydaktyczny
+\end{center}
+\tableofcontents
+\clearpage
+
+\section{Wprowadzenie}
+
+Geometria euklidesowa zajmuje się badaniem obiektów geometrycznych oraz zachodzących między nimi relacji. Jej podstawy wywodzą się z aksjomatów przedstawionych przez Euklidesa około 300 roku p.n.e. W nowoczesnym ujęciu aksjomatycznym, takim jak system Hilberta, wyróżniamy pojęcia pierwotne, których nie definiuje się za pomocą innych pojęć, oraz relacje pierwotne.
+
+Do podstawowych \textbf{pojęć pierwotnych} należą:
+\begin{itemize}
+    \item punkt,
+    \item prosta,
+    \item płaszczyzna.
+\end{itemize}
+Do \textbf{relacji pierwotnych} należą między innymi:
+\begin{itemize}
+    \item leżenie między punktami (relacja porządku),
+    \item przynależność punktu do prostej lub płaszczyzny,
+    \item przystawanie (kongruencja).
+\end{itemize}
+
+Rozwiązywanie problemów wyłącznie metodami geometrii syntetycznej może wymagać złożonych konstrukcji i dowodów. Wprowadzenie układu współrzędnych, związane z pracami Kartezjusza, pozwala zastosować do geometrii narzędzia algebry.
+
+\textbf{Geometria analityczna} to dział matematyki, w którym obiekty geometryczne, takie jak punkty, proste, krzywe i powierzchnie, oraz relacje między nimi opisujemy za pomocą liczb, współrzędnych i równań. W ten sposób problem geometryczny możemy przekształcić w problem algebraiczny.
+
+Zaczniemy od konstrukcji układu współrzędnych na płaszczyźnie, a następnie przejdziemy do przestrzeni o większej liczbie wymiarów i rachunku wektorowego.
+
+\section{Konstrukcja układu kartezjańskiego}
+
+\subsection{Płaszczyzna, osie i początek układu}
+
+Rozważmy płaszczyznę euklidesową, na której nie wyróżniliśmy jeszcze żadnego układu współrzędnych. Aby móc opisywać położenie punktów za pomocą liczb, wykonujemy następujące kroki.
+
+\begin{enumerate}[label=\arabic*.]
+    \item Wybieramy dowolną prostą i oznaczamy ją jako oś $x$.
+    \item Wybieramy na niej dowolny punkt $O$. Będzie to \textbf{początek układu współrzędnych}.
+    \item Przez punkt $O$ prowadzimy prostą prostopadłą do osi $x$. Zgodnie z własnościami geometrii euklidesowej taka prosta jest jednoznacznie określona. Oznaczamy ją jako oś $y$.
+    \item Na każdej osi wybieramy jej dodatni zwrot.
+\end{enumerate}
+
+Dwie prostopadłe osie przecinające się w punkcie $O$ tworzą podstawę prostokątnego układu współrzędnych.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+
+\draw[os] (-3,0)--(3.4,0) node[right] {$x$};
+\draw[os] (0,-2)--(0,2.5) node[above] {$y$};
+\draw[pomoc] (-2,-1.4) rectangle (2.8,2);
+\fill[punkt] (0,0) circle (1.5pt) node[below right] {$O$};
+\node[opis] at (1.9,1.8) {płaszczyzna};
+
+\end{tikzpicture}
+\caption{Konstrukcja prostokątnego układu współrzędnych.}
+\label{fig:uklad-konstrukcja}
+\end{figure}
+
+\subsection{Wybór jednostki długości}
+
+Aby przyporządkować punktom na osiach konkretne liczby, musimy ustalić jednostkę długości. W dodatnim zwrocie osi $x$ wybieramy punkt $I$ różny od $O$ i przyjmujemy długość odcinka $OI$ za jednostkę.
+
+Na osi $x$ zaznaczamy punkty odpowiadające liczbom $1,2,3,\ldots$ oraz $-1,-2,-3,\ldots$. Tę samą jednostkę stosujemy na osi $y$. Na obu osiach punkty odpowiadające kolejnym liczbom całkowitym są więc od siebie jednakowo odległe. Punkty pośrednie odpowiadają liczbom rzeczywistym, nie tylko całkowitym.
+
+Dzięki temu każdej osi przyporządkowujemy liczbową skalę. Punktowi $O$ odpowiada na obu osiach liczba zero.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+\draw[os] (-3,0) -- (4,0) node[right] {$x$};
+\draw[os] (0,-2) -- (0,3) node[above] {$y$};
+\draw (-2,0.07)--(-2,-0.07) node[below=2pt,opis] {-2};
+\draw (-1,0.07)--(-1,-0.07) node[below=2pt,opis] {-1};
+\draw (1,0.07)--(1,-0.07) node[below=2pt,opis] {1};
+\draw (2,0.07)--(2,-0.07) node[below=2pt,opis] {2};
+\draw (3,0.07)--(3,-0.07) node[below=2pt,opis] {3};
+\draw (0.07,-1)--(-0.07,-1) node[left=2pt,opis] {-1};
+\draw (0.07,1)--(-0.07,1) node[left=2pt,opis] {1};
+\draw (0.07,2)--(-0.07,2) node[left=2pt,opis] {2};
+
+\fill[punkt] (0,0) circle (1.5pt) node[below left] {$O=(0,0)$};
+\fill[punktA] (1,0) circle (1.7pt) node[below right] {$1$};
+\fill[punktA] (-1,0) circle (1.7pt) node[above left] {$-1$};
+\fill[punktA] (0,1) circle (1.7pt) node[above left] {$1$};
+\fill[punktA] (0,-1) circle (1.7pt) node[below left] {$-1$};
+\draw[zaznaczenie] (0,0)--(1,0) node[midway,above] {$1$};
+
+\end{tikzpicture}
+\caption{Jednakowa jednostka i podziałka na obu osiach.}
+\label{fig:jednostka}
+\end{figure}
+
+\subsection{Współrzędne punktu}
+
+Rozważmy dowolny punkt $P$ na płaszczyźnie. Przez $P$ prowadzimy dwie proste: jedną prostopadłą do osi $x$ i drugą prostopadłą do osi $y$. Niech pierwsza z nich przecina oś $x$ w punkcie $A$, a druga oś $y$ w punkcie $B$.
+
+Punkt $A$ wyznacza pierwszą współrzędną $x$, a punkt $B$ drugą współrzędną $y$. Położenie punktu $P$ opisujemy zatem uporządkowaną parą liczb rzeczywistych
+\begin{equation}
+    P=(x,y), \qquad x,y\in\R.
+\end{equation}
+Liczba $x$ jest odciętą, a liczba $y$ rzędną punktu $P$. Obie mogą być dodatnie, ujemne lub równe zeru. Początek układu ma współrzędne $O=(0,0)$.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+\draw[os] (-1,0) -- (5,0) node[right] {$x$};
+\draw[os] (0,-1) -- (0,4) node[above] {$y$};
+\draw (1,0.07)--(1,-0.07) node[below=2pt,opis] {1};
+\draw (2,0.07)--(2,-0.07) node[below=2pt,opis] {2};
+\draw (3,0.07)--(3,-0.07) node[below=2pt,opis] {3};
+\draw (4,0.07)--(4,-0.07) node[below=2pt,opis] {4};
+\draw (0.07,1)--(-0.07,1) node[left=2pt,opis] {1};
+\draw (0.07,2)--(-0.07,2) node[left=2pt,opis] {2};
+\draw (0.07,3)--(-0.07,3) node[left=2pt,opis] {3};
+
+\draw[pomoc] (3,0)--(3,2)--(0,2);
+\fill[punktA] (3,2) circle (2pt) node[above right] {$P=(3,2)$};
+\fill[punkt] (3,0) circle (1.5pt) node[below] {$A=(3,0)$};
+\fill[punkt] (0,2) circle (1.5pt) node[left] {$B=(0,2)$};
+\node[opis] at (1.55,0.28) {$x=3$};
+\node[opis] at (-0.45,1) {$y=2$};
+
+\end{tikzpicture}
+\caption{Współrzędne punktu i rzuty prostopadłe na osie.}
+\label{fig:wspolrzedne-punktu}
+\end{figure}
+
+Wybór początku, osi, ich zwrotów i wspólnej jednostki długości pozwolił nam opisać płaszczyznę euklidesową za pomocą współrzędnych kartezjańskich. Płaszczyznę taką utożsamiamy w wybranym układzie z
+\begin{equation}
+    \R^2=\{(x,y):x,y\in\R\}.
+\end{equation}
+
+\section{Płaszczyzna kartezjańska}
+
+\subsection{Odległość między punktami}
+
+Niech dane będą dwa punkty
+\begin{equation*}
+    P_1=(x_1,y_1), \qquad P_2=(x_2,y_2).
+\end{equation*}
+Różnice ich współrzędnych określają przesunięcia wzdłuż osi $x$ i $y$. Wykorzystując twierdzenie Pitagorasa, otrzymujemy wzór na odległość euklidesową:
+\begin{equation}
+    \boxed{d(P_1,P_2)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.}
+\end{equation}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+\draw[os] (-1,0) -- (5,0) node[right] {$x$};
+\draw[os] (0,-1) -- (0,6) node[above] {$y$};
+\draw (1,0.07)--(1,-0.07) node[below=2pt,opis] {1};
+\draw (2,0.07)--(2,-0.07) node[below=2pt,opis] {2};
+\draw (3,0.07)--(3,-0.07) node[below=2pt,opis] {3};
+\draw (4,0.07)--(4,-0.07) node[below=2pt,opis] {4};
+\draw (0.07,1)--(-0.07,1) node[left=2pt,opis] {1};
+\draw (0.07,2)--(-0.07,2) node[left=2pt,opis] {2};
+\draw (0.07,3)--(-0.07,3) node[left=2pt,opis] {3};
+\draw (0.07,4)--(-0.07,4) node[left=2pt,opis] {4};
+\draw (0.07,5)--(-0.07,5) node[left=2pt,opis] {5};
+
+\draw[wektor] (1,1)--(4,5);
+\draw[pomoc] (1,1)--(4,1)--(4,5);
+\draw[zaznaczenie] (3,1)--(4,1) node[midway,below] {$3$};
+\draw[zaznaczenie] (4,1)--(4,5) node[midway,right] {$4$};
+\fill[punktA] (1,1) circle (2pt) node[below left] {$P_1=(1,1)$};
+\fill[punktA] (4,5) circle (2pt) node[above right] {$P_2=(4,5)$};
+\node[opis,rotate=53] at (2.5,3.35) {$d=5$};
+
+\end{tikzpicture}
+\caption{Odległość między punktami — trójkąt prostokątny 3–4–5.}
+\label{fig:odleglosc}
+\end{figure}
+
+\begin{przyklad}
+Dla punktów $P_1=(1,1)$ oraz $P_2=(4,5)$ mamy
+\begin{equation*}
+    d(P_1,P_2)=\sqrt{(4-1)^2+(5-1)^2}=\sqrt{9+16}=5.
+\end{equation*}
+\end{przyklad}
+
+\subsection{Środek odcinka}
+
+Środek odcinka o końcach $P_1=(x_1,y_1)$ i $P_2=(x_2,y_2)$ wyznaczamy, obliczając średnią arytmetyczną odpowiednich współrzędnych:
+\begin{equation}
+    \boxed{M(P_1,P_2)=\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right).}
+\end{equation}
+Punkt $M$ leży na odcinku $P_1P_2$ i dzieli go na dwie części o równej długości.
+
+\begin{przyklad}
+Jeżeli $P_1=(1,1)$ i $P_2=(4,5)$, to środek odcinka ma współrzędne
+\begin{equation*}
+    M=\left(\frac{1+4}{2},\frac{1+5}{2}\right)=\left(\frac52,3\right).
+\end{equation*}
+\end{przyklad}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+\draw[os] (-1,0) -- (5,0) node[right] {$x$};
+\draw[os] (0,-1) -- (0,6) node[above] {$y$};
+\draw (1,0.07)--(1,-0.07) node[below=2pt,opis] {1};
+\draw (2,0.07)--(2,-0.07) node[below=2pt,opis] {2};
+\draw (3,0.07)--(3,-0.07) node[below=2pt,opis] {3};
+\draw (4,0.07)--(4,-0.07) node[below=2pt,opis] {4};
+\draw (0.07,1)--(-0.07,1) node[left=2pt,opis] {1};
+\draw (0.07,2)--(-0.07,2) node[left=2pt,opis] {2};
+\draw (0.07,3)--(-0.07,3) node[left=2pt,opis] {3};
+\draw (0.07,4)--(-0.07,4) node[left=2pt,opis] {4};
+\draw (0.07,5)--(-0.07,5) node[left=2pt,opis] {5};
+
+\draw[wektor] (1,1)--(4,5);
+\fill[punktA] (1,1) circle (2pt) node[below left] {$P_1$};
+\fill[punktA] (4,5) circle (2pt) node[above right] {$P_2$};
+\fill[orange!90!black] (2.5,3) circle (2.4pt) node[left] {$M=(\frac52,3)$};
+\draw[zaznaczenie] (1.65,1.85)--(2.35,2.75);
+\draw[zaznaczenie] (2.65,3.25)--(3.35,4.15);
+
+\end{tikzpicture}
+\caption{Środek odcinka dzieli go na dwie równe części.}
+\label{fig:srodek-odcinka}
+\end{figure}
+
+\subsection{Działania na współrzędnych punktów}
+
+Po ustaleniu początku układu możemy utożsamić punkt $P=(x,y)$ z jego wektorem położenia $\overrightarrow{OP}$, o składowych $[x,y]$. Działania na parach współrzędnych zapisujemy wówczas w następujący sposób:
+\begin{align}
+    P_1+P_2&=(x_1+x_2,y_1+y_2),\\
+    P_1-P_2&=(x_1-x_2,y_1-y_2),\\
+    kP&=(kx,ky),\qquad k\in\R.
+\end{align}
+
+Należy pamiętać, że dodawanie punktów oraz mnożenie punktu przez skalar w tym zapisie oznacza działania na ich współrzędnych względem wybranego początku układu. Nie są to samoistne działania na punktach przestrzeni afinicznej. Natomiast różnica dwóch punktów ma naturalną interpretację jako wektor przesunięcia, niezależny od wyboru początku układu.
+
+% Uwaga redakcyjna: źródło zapisuje działania na punktach bez tego zastrzeżenia.
+% Doprecyzowano interpretację afiniczną, nie rozszerzając zakresu materiału.
+
+\subsection{Od punktów do wektorów}
+
+Uporządkowana para punktów $P_1$ i $P_2$ wyznacza wektor
+\begin{equation}
+    \overrightarrow{P_1P_2}=[x_2-x_1,y_2-y_1].
+\end{equation}
+Na płaszczyźnie przedstawiamy go za pomocą strzałki skierowanej od punktu $P_1$ do punktu $P_2$. Punkt $P_1$ jest początkiem, a punkt $P_2$ końcem tej strzałki. Długość wektora jest równa odległości między tymi punktami.
+
+Wektory służą zarówno do opisu obiektów geometrycznych, jak i do opisu wielkości fizycznych: prędkości, przyspieszenia, siły czy natężenia pola elektrycznego.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+\draw[os] (-1,0) -- (5,0) node[right] {$x$};
+\draw[os] (0,-1) -- (0,5) node[above] {$y$};
+\draw (1,0.07)--(1,-0.07) node[below=2pt,opis] {1};
+\draw (2,0.07)--(2,-0.07) node[below=2pt,opis] {2};
+\draw (3,0.07)--(3,-0.07) node[below=2pt,opis] {3};
+\draw (4,0.07)--(4,-0.07) node[below=2pt,opis] {4};
+\draw (0.07,1)--(-0.07,1) node[left=2pt,opis] {1};
+\draw (0.07,2)--(-0.07,2) node[left=2pt,opis] {2};
+\draw (0.07,3)--(-0.07,3) node[left=2pt,opis] {3};
+\draw (0.07,4)--(-0.07,4) node[left=2pt,opis] {4};
+
+\draw[wektor] (1,1)--(4,4) node[midway,above left] {$\overrightarrow{P_1P_2}$};
+\draw[pomoc] (1,1)--(4,1)--(4,4);
+\fill[punktA] (1,1) circle (2pt) node[below left] {$P_1$};
+\fill[punktA] (4,4) circle (2pt) node[above right] {$P_2$};
+\node[opis] at (2.5,0.75) {$\Delta x$};
+\node[opis] at (4.35,2.5) {$\Delta y$};
+
+\end{tikzpicture}
+\caption{Wektor przesunięcia od punktu początkowego do końcowego.}
+\label{fig:wektor-przesuniecia}
+\end{figure}
+
+\section{Przestrzeń kartezjańska o większej liczbie wymiarów}
+
+Do określenia położenia punktu na płaszczyźnie potrzebujemy dwóch liczb. Mówimy zatem, że płaszczyzna jest przestrzenią dwuwymiarową.
+
+Jeżeli do osi $x$ i $y$ dodamy trzecią oś $z$, prostopadłą do płaszczyzny wyznaczonej przez te osie i przechodzącą przez początek układu, otrzymamy trójwymiarowy układ kartezjański. Przyjmujemy na wszystkich osiach tę samą jednostkę długości.
+
+Współrzędne punktu zapisujemy odpowiednio:
+\begin{align*}
+    \text{w 2D:}\qquad &P=(x,y)\in\R^2,\\
+    \text{w 3D:}\qquad &P=(x,y,z)\in\R^3,\\
+    \text{w $n$ wymiarach:}\qquad &P=(x_1,x_2,\ldots,x_n)\in\R^n.
+\end{align*}
+W ogólnym przypadku przestrzeń $n$-wymiarową opisujemy za pomocą $n$ współrzędnych. Nawet jeśli nie możemy przedstawić przestrzeni o więcej niż trzech wymiarach na zwykłym rysunku, możemy wykonywać w niej obliczenia algebraiczne.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+
+\draw[os] (0,0)--(4.2,0) node[right] {$x$};
+\draw[os] (0,0)--(-1.6,1.5) node[above left] {$y$};
+\draw[os] (0,0)--(0,3.8) node[above] {$z$};
+\coordinate (P) at (2.4,2.7);
+\draw[pomoc] (P)--(2.4,0)--(0,0);
+\draw[pomoc] (P)--(0,2.7);
+\draw[wektor] (0,0)--(P) node[midway,right] {$P=(2,3,4)$};
+\fill[punktA] (P) circle (2pt);
+
+\end{tikzpicture}
+\caption{Trójwymiarowy układ kartezjański i przykładowy punkt.}
+\label{fig:uklad-3d}
+\end{figure}
+
+\section{Wektory}
+
+\subsection{Pojęcie wektora i wektor jednostkowy}
+
+Wektor możemy przedstawić za pomocą skierowanego odcinka. Do jego oznaczania używamy strzałki nad symbolem, np. $\vec{a}$, lub pogrubionej litery, np. $\vect{a}$. W dalszej części przyjmiemy tę drugą konwencję.
+
+Wektor niezerowy charakteryzują:
+\begin{itemize}
+    \item \textbf{długość (moduł)} -- nieujemna liczba $\norm{\vect{a}}$,
+    \item \textbf{kierunek} -- określony przez prostą, wzdłuż której wektor jest skierowany,
+    \item \textbf{zwrot} -- określający, w którą stronę wzdłuż tego kierunku wskazuje wektor.
+\end{itemize}
+W wybranym układzie współrzędnych wektor opisujemy przez jego składowe. Na przykład w dwóch wymiarach
+\begin{equation*}
+    \vect{a}=\overrightarrow{P_1P_2}=[x_2-x_1,y_2-y_1].
+\end{equation*}
+Wektor zerowy $\vect{0}$ ma wszystkie składowe równe zeru, a jego długość wynosi zero. Nie przypisujemy mu określonego kierunku ani zwrotu.
+
+\textbf{Wektor jednostkowy} to wektor o długości równej jeden. Oznaczamy go często symbolem z daszkiem, np. $\hat{\vect{a}}$. Każdy niezerowy wektor możemy znormalizować, dzieląc go przez jego długość:
+\begin{equation}
+    \boxed{\hat{\vect{a}}=\frac{\vect{a}}{\norm{\vect{a}}},\qquad \vect{a}\ne\vect{0}.}
+\end{equation}
+Wektor $\hat{\vect{a}}$ ma kierunek i zwrot zgodne z wektorem $\vect{a}$, ale ma długość $1$.
+
+\begin{przyklad}
+Niech $\vect{a}=[3,4]$. Wówczas $\norm{\vect{a}}=5$, więc
+\begin{equation*}
+    \hat{\vect{a}}=\left[\frac35,\frac45\right],\qquad
+    \norm{\hat{\vect{a}}}=\sqrt{\frac{9}{25}+\frac{16}{25}}=1.
+\end{equation*}
+\end{przyklad}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+\draw[os] (-1,0) -- (4,0) node[right] {$x$};
+\draw[os] (0,-1) -- (0,5) node[above] {$y$};
+\draw (1,0.07)--(1,-0.07) node[below=2pt,opis] {1};
+\draw (2,0.07)--(2,-0.07) node[below=2pt,opis] {2};
+\draw (3,0.07)--(3,-0.07) node[below=2pt,opis] {3};
+\draw (0.07,1)--(-0.07,1) node[left=2pt,opis] {1};
+\draw (0.07,2)--(-0.07,2) node[left=2pt,opis] {2};
+\draw (0.07,3)--(-0.07,3) node[left=2pt,opis] {3};
+\draw (0.07,4)--(-0.07,4) node[left=2pt,opis] {4};
+
+\draw[wektorB] (0,0)--(3,4) node[midway,left] {$\vect{a}=[3,4]$};
+\draw[wektor] (0,0)--(0.6,0.8) node[above right] {$\hat{\vect{a}}=[\frac35,\frac45]$};
+\fill[punkt] (0,0) circle (1.5pt) node[below left] {$O$};
+\node[opis] at (2.8,2.0) {$\norm{\vect{a}}=5$};
+\node[opis] at (0.95,0.45) {$\norm{\hat{\vect{a}}}=1$};
+
+\end{tikzpicture}
+\caption{Wektor i odpowiadający mu wektor jednostkowy.}
+\label{fig:wektor-jednostkowy}
+\end{figure}
+
+\subsection{Przestrzeń afiniczna}
+
+Wektory o jednakowych składowych mogą być reprezentowane przez strzałki o różnych punktach początkowych. Rozważmy dwa wektory:
+\begin{align*}
+    \vect{a}&=\overrightarrow{(0,0)(1,2)}=[1-0,2-0]=[1,2],\\
+    \vect{b}&=\overrightarrow{(2,1)(3,3)}=[3-2,3-1]=[1,2].
+\end{align*}
+Obie strzałki mają tę samą długość, kierunek i zwrot. Reprezentują ten sam wektor swobodny, mimo że ich początki i końce są różne.
+
+Rozróżniamy:
+\begin{itemize}
+    \item \textbf{wektor zaczepiony} -- posiada określony punkt przyłożenia; szczególnym przypadkiem jest wektor położenia, zaczepiony w początku układu,
+    \item \textbf{wektor swobodny} -- określony przez swoje składowe, a dla wektora niezerowego także przez długość, kierunek i zwrot, niezależnie od punktu przyłożenia.
+\end{itemize}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+\draw[os] (-1,0) -- (5,0) node[right] {$x$};
+\draw[os] (0,-1) -- (0,5) node[above] {$y$};
+\draw (1,0.07)--(1,-0.07) node[below=2pt,opis] {1};
+\draw (2,0.07)--(2,-0.07) node[below=2pt,opis] {2};
+\draw (3,0.07)--(3,-0.07) node[below=2pt,opis] {3};
+\draw (4,0.07)--(4,-0.07) node[below=2pt,opis] {4};
+\draw (0.07,1)--(-0.07,1) node[left=2pt,opis] {1};
+\draw (0.07,2)--(-0.07,2) node[left=2pt,opis] {2};
+\draw (0.07,3)--(-0.07,3) node[left=2pt,opis] {3};
+\draw (0.07,4)--(-0.07,4) node[left=2pt,opis] {4};
+
+\draw[wektor] (0,0)--(1,2) node[above left] {$\vect{a}$};
+\draw[wektorB] (2,1)--(3,3) node[above right] {$\vect{b}$};
+\draw[pomoc] (0,0)--(2,1);
+\draw[pomoc] (1,2)--(3,3);
+\node[opis] at (3.8,0.5) {$[1,2]=[1,2]$};
+
+\end{tikzpicture}
+\caption{Dwie równoległe reprezentacje tego samego wektora swobodnego.}
+\label{fig:wektor-swobodny}
+\end{figure}
+
+Formalne rozróżnienie punktów i wektorów umożliwia pojęcie \textbf{przestrzeni afinicznej}. Punkty określają położenie, natomiast wektory opisują przesunięcia. Różnica dwóch punktów jest wektorem, a dodanie wektora do punktu daje nowy punkt. Wektory swobodne można przedstawiać za pomocą strzałek przesuniętych równolegle bez zmiany ich składowych.
+
+Pełna formalizacja przestrzeni afinicznych wykracza poza zakres tego skryptu. Rozróżnienie to jest jednak istotne przy obliczeniach komputerowych oraz w fizyce, gdzie punkt przyłożenia niektórych wielkości, np. siły, ma znaczenie.
+
+\subsection{Baza wektorowa}
+
+\textbf{Bazą} przestrzeni wektorowej nazywamy zbiór liniowo niezależnych wektorów, które rozpinają tę przestrzeń. Oznacza to, że każdy wektor można zapisać jednoznacznie jako kombinację liniową wektorów bazowych.
+
+Standardowa baza kartezjańska w dwóch wymiarach składa się z wektorów jednostkowych
+\begin{equation}
+    \ihat=[1,0],\qquad \jhat=[0,1].
+\end{equation}
+W trzech wymiarach mamy natomiast
+\begin{equation}
+    \ihat=[1,0,0],\qquad \jhat=[0,1,0],\qquad \khat=[0,0,1].
+\end{equation}
+Wektory te są wzajemnie prostopadłe i mają długość równą jeden. Taką bazę nazywamy ortonormalną.
+
+Wektor na płaszczyźnie możemy zapisać w postaci
+\begin{equation}
+    \vect{a}=[a_x,a_y]=a_x\ihat+a_y\jhat,
+\end{equation}
+a wektor w przestrzeni trójwymiarowej w postaci
+\begin{equation}
+    \vect{a}=[a_x,a_y,a_z]=a_x\ihat+a_y\jhat+a_z\khat.
+\end{equation}
+Liczby $a_x,a_y,a_z$ są składowymi wektora w bazie kartezjańskiej. Określają przesunięcia ze znakiem wzdłuż odpowiednich osi.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+\draw[os] (-1,0) -- (4,0) node[right] {$x$};
+\draw[os] (0,-1) -- (0,3) node[above] {$y$};
+\draw (1,0.07)--(1,-0.07) node[below=2pt,opis] {1};
+\draw (2,0.07)--(2,-0.07) node[below=2pt,opis] {2};
+\draw (3,0.07)--(3,-0.07) node[below=2pt,opis] {3};
+\draw (0.07,1)--(-0.07,1) node[left=2pt,opis] {1};
+\draw (0.07,2)--(-0.07,2) node[left=2pt,opis] {2};
+
+\draw[wektor] (0,0)--(1,0) node[below right] {$\ihat$};
+\draw[wektor] (0,0)--(0,1) node[above left] {$\jhat$};
+\draw[wektorB] (0,0)--(3,2) node[above right] {$\vect{a}=3\ihat+2\jhat$};
+\draw[pomoc] (3,0)--(3,2)--(0,2);
+\node[opis] at (1.5,-0.35) {$a_x=3$};
+\node[opis] at (3.35,1) {$a_y=2$};
+
+\end{tikzpicture}
+\caption{Rozkład wektora na składowe w bazie kartezjańskiej.}
+\label{fig:baza}
+\end{figure}
+
+\paragraph{Inne układy współrzędnych.}
+W zależności od symetrii problemu można stosować również inne sposoby opisu położenia punktów:
+\begin{itemize}
+    \item \textbf{Współrzędne kartezjańskie} $(x,y)$ lub $(x,y,z)$ opisują położenie za pomocą współrzędnych wzdłuż wzajemnie prostopadłych osi.
+    \item \textbf{Współrzędne biegunowe} $(r,\theta)$ na płaszczyźnie określają odległość $r$ od początku układu i kąt $\theta$ względem wybranego kierunku odniesienia.
+    \item \textbf{Współrzędne sferyczne} $(r,\theta,\varphi)$ w przestrzeni określają odległość od początku układu oraz dwa kąty. W konwencji przyjętej w notatce $\theta$ jest kątem azymutalnym, a $\varphi$ kątem elewacji mierzonym od płaszczyzny $xy$.
+\end{itemize}
+Współrzędne biegunowe i sferyczne są tutaj sposobami opisu położenia punktów, a nie składowymi wektora w jednej ustalonej bazie kartezjańskiej. Nie należy utożsamiać tych dwóch pojęć.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.76, transform shape]
+
+\begin{scope}
+\draw[os] (-.3,0)--(3.4,0) node[right] {$x$};
+\draw[os] (0,-.3)--(0,2.8) node[above] {$y$};
+\draw[wektor] (0,0)--(2.5,1.8) node[above right] {$P=(x,y)$};
+\draw[pomoc] (2.5,0)--(2.5,1.8)--(0,1.8);
+\node[opis] at (1.25,-.28) {$x$}; \node[opis] at (-.2,1) {$y$};
+\node[font=\bfseries] at (1.4,3.2) {Kartezjańskie};
+\end{scope}
+\begin{scope}[xshift=5.1cm]
+\draw[os] (-.3,0)--(3.4,0) node[right] {$x$};
+\draw[os] (0,-.3)--(0,2.8) node[above] {$y$};
+\draw[wektorB] (0,0)--(2.5,1.8) node[above right] {$P=(r,\theta)$};
+\draw[zaznaczenie] (0.8,0) arc[start angle=0,end angle=35.8,radius=.8];
+\node[opis] at (1.2,.35) {$\theta$};
+\node[opis] at (1.2,1.1) {$r$};
+\node[font=\bfseries] at (1.4,3.2) {Biegunowe};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Ten sam punkt opisany współrzędnymi kartezjańskimi i biegunowymi.}
+\label{fig:kartezjanskie-biegunowe}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+
+\draw[os] (0,0)--(4.4,0) node[right] {$x$};
+\draw[os] (0,0)--(-1.7,1.4) node[above left] {$y$};
+\draw[os] (0,0)--(0,3.5) node[above] {$z$};
+\draw[plaszczyzna] (0,0)--(3.1,0)--(2.0,1.2)--(-1.1,1.2)--cycle;
+\coordinate (Q) at (2.1,1.25);
+\coordinate (P) at (2.1,2.8);
+\draw[pomoc] (P)--(Q);
+\draw[wektor] (0,0)--(P) node[midway,left] {$r$};
+\draw[zaznaczenie] (0.9,0) arc[start angle=0,end angle=31,radius=.9];
+\node[opis] at (1.25,.28) {$\theta$};
+\draw[zaznaczenie] (Q) ++(0.5,0) arc[start angle=0,end angle=55,radius=.5];
+\node[opis] at (2.8,1.65) {$\varphi$};
+\fill[punktA] (P) circle (2pt) node[above right] {$P$};
+\node[opis] at (2.7,.9) {płaszczyzna $xy$};
+
+\end{tikzpicture}
+\caption{Schemat współrzędnych sferycznych: promień oraz kąty azymutu i elewacji.}
+\label{fig:sferyczne}
+\end{figure}
+
+\paragraph{Współrzędne w innej bazie.}
+Niech $\{\vect{b}_1,\vect{b}_2,\vect{b}_3\}$ będzie dowolną bazą przestrzeni $\R^3$. Wówczas wektor $\vect{v}$ można zapisać jednoznacznie jako
+\begin{equation}
+    \vect{v}=c_1\vect{b}_1+c_2\vect{b}_2+c_3\vect{b}_3.
+\end{equation}
+Współczynniki $c_1,c_2,c_3$ stanowią składowe wektora $\vect{v}$ w nowej bazie. Wektor pozostaje ten sam, choć liczby opisujące go w różnych bazach mogą być różne.
+
+\begin{przyklad}
+Niech w przestrzeni $\R^3$ nowa baza będzie dana przez
+$\vect{b}_1=[1,1,0]$, $\vect{b}_2=[0,1,0]$, $\vect{b}_3=[0,0,1]$.
+Wektor $\vect{v}=[2,3,4]$ możemy zapisać jako
+\begin{equation*}
+    \vect{v}=2\vect{b}_1+\vect{b}_2+4\vect{b}_3.
+\end{equation*}
+Jego składowe w nowej bazie wynoszą więc $[2,1,4]$, podczas gdy w standardowej bazie kartezjańskiej wynoszą $[2,3,4]$.
+\end{przyklad}
+
+\subsection{Dodawanie wektorów}
+
+Dwa wektory należące do tej samej przestrzeni $\R^n$ dodajemy, sumując ich odpowiednie składowe. Jeżeli
+\begin{equation*}
+    \vect{a}=[a_1,a_2,\ldots,a_n],\qquad
+    \vect{b}=[b_1,b_2,\ldots,b_n],
+\end{equation*}
+to
+\begin{equation}
+    \boxed{\vect{a}+\vect{b}=[a_1+b_1,a_2+b_2,\ldots,a_n+b_n].}
+\end{equation}
+
+Geometrycznie sumę dwóch wektorów możemy wyznaczyć na dwa sposoby. W metodzie trójkąta początek drugiego wektora umieszczamy w końcu pierwszego, a wektor sumy prowadzimy od początku pierwszego do końca drugiego. W metodzie równoległoboku oba wektory zaczepiamy w tym samym punkcie, a ich sumę przedstawiamy jako przekątną równoległoboku wychodzącą z tego punktu.
+
+\begin{przyklad}
+Dla $\vect{a}=[2,1]$ oraz $\vect{b}=[1,2]$ otrzymujemy
+\begin{equation*}
+    \vect{a}+\vect{b}=[2+1,1+2]=[3,3].
+\end{equation*}
+\end{przyklad}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+\draw[os] (-1,0) -- (4,0) node[right] {$x$};
+\draw[os] (0,-1) -- (0,4) node[above] {$y$};
+\draw (1,0.07)--(1,-0.07) node[below=2pt,opis] {1};
+\draw (2,0.07)--(2,-0.07) node[below=2pt,opis] {2};
+\draw (3,0.07)--(3,-0.07) node[below=2pt,opis] {3};
+\draw (0.07,1)--(-0.07,1) node[left=2pt,opis] {1};
+\draw (0.07,2)--(-0.07,2) node[left=2pt,opis] {2};
+\draw (0.07,3)--(-0.07,3) node[left=2pt,opis] {3};
+
+\draw[wektor] (0,0)--(2,1) node[below right] {$\vect{a}$};
+\draw[wektorB] (2,1)--(3,3) node[right] {$\vect{b}$};
+\draw[wektor] (0,0)--(3,3) node[above left] {$\vect{a}+\vect{b}$};
+\draw[pomoc] (0,0)--(1,2)--(3,3);
+\draw[pomoc] (2,1)--(3,3);
+
+\end{tikzpicture}
+\caption{Dodawanie wektorów metodą trójkąta i równoległoboku.}
+\label{fig:dodawanie-wektorow}
+\end{figure}
+
+\subsection{Mnożenie wektora przez skalar}
+
+Mnożenie wektora $\vect{a}$ przez liczbę rzeczywistą $k$, nazywaną skalarem, polega na pomnożeniu każdej jego składowej przez tę liczbę:
+\begin{equation}
+    \boxed{k\vect{a}=[ka_1,ka_2,\ldots,ka_n].}
+\end{equation}
+Długość nowego wektora wynosi $\norm{k\vect{a}}=|k|\norm{\vect{a}}$.
+Jeżeli $\vect{a}\ne\vect{0}$, to dla $k>0$ kierunek i zwrot pozostają bez zmian, a dla $k<0$ zwrot jest przeciwny. Dla $k=0$ otrzymujemy wektor zerowy.
+
+\begin{przyklad}
+Jeżeli $\vect{a}=[2,1]$, to $2\vect{a}=[4,2]$, natomiast
+$-\vect{a}=[-2,-1]$ i $\tfrac12\vect{a}=[1,\tfrac12]$.
+\end{przyklad}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+\draw[os] (-3,0) -- (5,0) node[right] {$x$};
+\draw[os] (0,-2) -- (0,4) node[above] {$y$};
+\draw (-2,0.07)--(-2,-0.07) node[below=2pt,opis] {-2};
+\draw (-1,0.07)--(-1,-0.07) node[below=2pt,opis] {-1};
+\draw (1,0.07)--(1,-0.07) node[below=2pt,opis] {1};
+\draw (2,0.07)--(2,-0.07) node[below=2pt,opis] {2};
+\draw (3,0.07)--(3,-0.07) node[below=2pt,opis] {3};
+\draw (4,0.07)--(4,-0.07) node[below=2pt,opis] {4};
+\draw (0.07,-1)--(-0.07,-1) node[left=2pt,opis] {-1};
+\draw (0.07,1)--(-0.07,1) node[left=2pt,opis] {1};
+\draw (0.07,2)--(-0.07,2) node[left=2pt,opis] {2};
+\draw (0.07,3)--(-0.07,3) node[left=2pt,opis] {3};
+
+\draw[wektor] (0,0)--(2,1) node[above right] {$\vect{a}$};
+\draw[wektorB] (0,0)--(4,2) node[above right] {$2\vect{a}$};
+\draw[wektor] (0,0)--(-2,-1) node[below left] {$-\vect{a}$};
+\draw[wektorB] (0,0)--(1,.5) node[above left] {$\frac12\vect{a}$};
+\fill[punkt] (0,0) circle (1.5pt) node[below right] {$O$};
+
+\end{tikzpicture}
+\caption{Mnożenie wektora przez dodatni i ujemny skalar.}
+\label{fig:mnozenie-skalar}
+\end{figure}
+
+\subsection{Długość wektora}
+
+W standardowej bazie kartezjańskiej długość (normę euklidesową) wektora $\vect{a}\in\R^n$ określamy wzorem
+\begin{equation}
+    \boxed{\norm{\vect{a}}=\sqrt{\sum_{i=1}^{n}a_i^2}
+          =\sqrt{a_1^2+a_2^2+\cdots+a_n^2}.}
+\end{equation}
+W szczególności
+\begin{align}
+    \vect{a}=[a_x,a_y]\quad &\Longrightarrow\quad
+        \norm{\vect{a}}=\sqrt{a_x^2+a_y^2},\\
+    \vect{a}=[a_x,a_y,a_z]\quad &\Longrightarrow\quad
+        \norm{\vect{a}}=\sqrt{a_x^2+a_y^2+a_z^2}.
+\end{align}
+Jeżeli $\vect{a}=\overrightarrow{P_1P_2}$, to $\norm{\vect{a}}=d(P_1,P_2)$.
+
+\begin{przyklad}
+Dla wektora $\vect{a}=[2,-3,6]$ długość wynosi
+\begin{equation*}
+    \norm{\vect{a}}=\sqrt{2^2+(-3)^2+6^2}=\sqrt{49}=7.
+\end{equation*}
+\end{przyklad}
+
+\subsection{Przedstawianie wektorów na rysunku}
+
+Rysując wektor $\vect{a}=[a_x,a_y]$, musimy określić punkt początkowy $P=(x_0,y_0)$. Punkt końcowy ma wówczas współrzędne
+\begin{equation*}
+    Q=(x_0+a_x,y_0+a_y).
+\end{equation*}
+Wektor przedstawiamy jako strzałkę $\overrightarrow{PQ}$. Jeżeli wybierzemy $P=O$, to punkt końcowy będzie miał współrzędne $(a_x,a_y)$.
+
+Przykładowo wektor $[3,4]$ zaczepiony w początku układu rysujemy od punktu $(0,0)$ do punktu $(3,4)$. Aby prawidłowo przedstawić jego długość i nachylenie, na obu osiach stosujemy jednakową skalę.
+
+W przypadku dodawania wektorów na jednym rysunku możemy umieścić oba wektory oraz wektor wynikowy. Ilustrację sumy $[2,1]+[1,2]=[3,3]$ otrzymamy przez narysowanie odpowiedniego równoległoboku.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+\draw[os] (-1,0) -- (4,0) node[right] {$x$};
+\draw[os] (0,-1) -- (0,5) node[above] {$y$};
+\draw (1,0.07)--(1,-0.07) node[below=2pt,opis] {1};
+\draw (2,0.07)--(2,-0.07) node[below=2pt,opis] {2};
+\draw (3,0.07)--(3,-0.07) node[below=2pt,opis] {3};
+\draw (0.07,1)--(-0.07,1) node[left=2pt,opis] {1};
+\draw (0.07,2)--(-0.07,2) node[left=2pt,opis] {2};
+\draw (0.07,3)--(-0.07,3) node[left=2pt,opis] {3};
+\draw (0.07,4)--(-0.07,4) node[left=2pt,opis] {4};
+
+\draw[wektorB] (0,0)--(3,4) node[midway,left] {$\vect{a}=[3,4]$};
+\draw[pomoc] (3,0)--(3,4)--(0,4);
+\fill[punkt] (0,0) circle (1.5pt) node[below left] {$O$};
+\fill[punktA] (3,4) circle (2pt) node[above right] {$Q=(3,4)$};
+\node[opis] at (1.5,-.35) {$3$};
+\node[opis] at (3.3,2) {$4$};
+
+\end{tikzpicture}
+\caption{Wektor w układzie o jednakowej skali na obu osiach.}
+\label{fig:rysowanie-wektora}
+\end{figure}
+
+\subsection{Iloczyn skalarny}
+
+\textbf{Iloczyn skalarny} dwóch wektorów jest działaniem, którego wynikiem jest liczba (skalar), a nie wektor. W standardowej bazie kartezjańskiej dla wektorów $\vect{a},\vect{b}\in\R^n$ definiujemy go jako sumę iloczynów odpowiadających sobie składowych:
+\begin{equation}
+    \boxed{\vect{a}\cdot\vect{b}=\sum_{i=1}^{n}a_i b_i
+          =a_1b_1+a_2b_2+\cdots+a_nb_n.}
+\end{equation}
+W przestrzeni trójwymiarowej otrzymujemy zatem
+\begin{equation*}
+    \vect{a}\cdot\vect{b}=a_1b_1+a_2b_2+a_3b_3.
+\end{equation*}
+
+Iloczyn skalarny posiada również interpretację geometryczną. Dla dwóch niezerowych wektorów, jeżeli $\theta\in[0,\pi]$ jest kątem między nimi, zachodzi
+\begin{equation}
+    \boxed{\vect{a}\cdot\vect{b}=\norm{\vect{a}}\norm{\vect{b}}\cos\theta.}
+\end{equation}
+Znak iloczynu skalarnego informuje o rodzaju kąta: dla kąta ostrego jest dodatni, dla kąta prostego zerowy, a dla kąta rozwartego ujemny. W przypadku równoległych wektorów o zgodnych zwrotach $\theta=0$, a o przeciwnych zwrotach $\theta=\pi$.
+
+Dwa podstawowe wnioski:
+\begin{itemize}
+    \item Iloczyn skalarny jest przemienny:
+    $\vect{a}\cdot\vect{b}=\vect{b}\cdot\vect{a}$.
+    \item Iloczyn skalarny wektora przez samego siebie daje kwadrat jego długości:
+    \begin{equation}
+        \norm{\vect{a}}=\sqrt{\vect{a}\cdot\vect{a}}.
+    \end{equation}
+\end{itemize}
+
+Dla dwóch wektorów niezerowych prostopadłość jest równoważna zerowaniu się ich iloczynu skalarnego:
+\begin{equation}
+    \vect{a}\perp\vect{b}\quad\Longleftrightarrow\quad
+    \vect{a}\cdot\vect{b}=0.
+\end{equation}
+W sensie algebraicznym wektor zerowy jest ortogonalny do każdego wektora, ale kąt z nim nie jest określony.
+
+\begin{przyklad}
+Dla $\vect{a}=[1,2,3]$ i $\vect{b}=[2,-1,0]$ mamy
+\begin{equation*}
+    \vect{a}\cdot\vect{b}=1\cdot2+2\cdot(-1)+3\cdot0=0.
+\end{equation*}
+Wektory są zatem prostopadłe.
+\end{przyklad}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+\draw[os] (-1,0) -- (4,0) node[right] {$x$};
+\draw[os] (0,-1) -- (0,4) node[above] {$y$};
+\draw (1,0.07)--(1,-0.07) node[below=2pt,opis] {1};
+\draw (2,0.07)--(2,-0.07) node[below=2pt,opis] {2};
+\draw (3,0.07)--(3,-0.07) node[below=2pt,opis] {3};
+\draw (0.07,1)--(-0.07,1) node[left=2pt,opis] {1};
+\draw (0.07,2)--(-0.07,2) node[left=2pt,opis] {2};
+\draw (0.07,3)--(-0.07,3) node[left=2pt,opis] {3};
+
+\draw[wektor] (0,0)--(3,0) node[right] {$\vect{a}$};
+\draw[wektorB] (0,0)--(2.3,2.2) node[above right] {$\vect{b}$};
+\draw[zaznaczenie] (0.9,0) arc[start angle=0,end angle=43.7,radius=.9];
+\node[opis] at (1.2,.42) {$\theta$};
+\fill[punkt] (0,0) circle (1.5pt);
+
+\end{tikzpicture}
+\caption{Kąt między dwoma wektorami o wspólnym początku.}
+\label{fig:kat-wektorow}
+\end{figure}
+
+\subsection{Iloczyn wektorowy}
+
+\textbf{Iloczyn wektorowy} (w rozważanej tutaj postaci w $\R^3$) dwóch wektorów $\vect{a}$ i $\vect{b}$ jest działaniem, którego wynikiem jest wektor prostopadły do obu wektorów. W prawoskrętnym kartezjańskim układzie współrzędnych zapisujemy go za pomocą symbolicznego wyznacznika:
+\begin{equation}
+    \boxed{\vect{a}\times\vect{b}=
+    \begin{vmatrix}
+        \ihat & \jhat & \khat\\
+        a_1 & a_2 & a_3\\
+        b_1 & b_2 & b_3
+    \end{vmatrix}.}
+\end{equation}
+Jest to wygodny zapis formalny rozwinięcia względem pierwszego wiersza, w którym znajdują się wektory bazowe, a nie zwykłe liczby. Otrzymujemy
+\begin{align}
+    \vect{a}\times\vect{b}
+    &=(a_2b_3-a_3b_2)\ihat\notag\\
+    &\quad -(a_1b_3-a_3b_1)\jhat\notag\\
+    &\quad +(a_1b_2-a_2b_1)\khat.
+\end{align}
+W postaci składowych, jeżeli $\vect{c}=\vect{a}\times\vect{b}$, to
+\begin{equation}
+    \vect{c}=[a_2b_3-a_3b_2,\;a_3b_1-a_1b_3,\;a_1b_2-a_2b_1].
+\end{equation}
+
+Jeżeli wektory $\vect{a}$ i $\vect{b}$ nie są równoległe i są niezerowe, to wyznaczają płaszczyznę, do której prostopadły jest wektor $\vect{c}$. Jego zwrot określa \textbf{reguła prawej dłoni}. Moduł iloczynu wektorowego wyraża się wzorem
+\begin{equation}
+    \boxed{\norm{\vect{a}\times\vect{b}}=
+           \norm{\vect{a}}\norm{\vect{b}}\sin\theta,}
+\end{equation}
+gdzie $\theta$ jest kątem między niezerowymi wektorami. Moduł ten jest równy polu równoległoboku rozpiętego na obu wektorach.
+
+Iloczyn wektorowy nie jest przemienny. Zmiana kolejności wektorów zmienia znak wyniku:
+\begin{equation*}
+    \vect{b}\times\vect{a}=-\vect{a}\times\vect{b}.
+\end{equation*}
+Jeżeli wektory są liniowo zależne (w szczególności równoległe lub jeden z nich jest zerowy), ich iloczyn wektorowy jest wektorem zerowym.
+
+\begin{przyklad}
+Dla $\vect{a}=[2,0,0]$ i $\vect{b}=[0,3,0]$ mamy
+\begin{equation*}
+    \vect{a}\times\vect{b}=[0,0,6]=6\khat.
+\end{equation*}
+Wektor wynikowy jest skierowany wzdłuż dodatniej osi $z$, a jego długość jest równa polu prostokąta o bokach $2$ i $3$.
+\end{przyklad}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+
+\draw[os] (0,0)--(3.8,0) node[right] {$x$};
+\draw[os] (0,0)--(-1.1,1.3) node[above left] {$y$};
+\draw[os] (0,0)--(0,3.3) node[above] {$z$};
+\draw[wektor] (0,0)--(2.7,0) node[below] {$\vect{a}$};
+\draw[wektorB] (0,0)--(1.0,1.8) node[above left] {$\vect{b}$};
+\draw[wektor] (0,0)--(0,2.8) node[left] {$\vect{a}\times\vect{b}$};
+\draw[plaszczyzna] (0,0)--(2.7,0)--(3.7,1.8)--(1,1.8)--cycle;
+\node[opis] at (1.2,.42) {$\theta$};
+
+\end{tikzpicture}
+\caption{Iloczyn wektorowy: wektor wynikowy jest prostopadły do płaszczyzny czynników.}
+\label{fig:iloczyn-wektorowy}
+\end{figure}
+
+\subsection{Iloczyn mieszany}
+
+\textbf{Iloczyn mieszany} trzech wektorów $\vect{a},\vect{b},\vect{c}\in\R^3$ definiujemy jako iloczyn skalarny pierwszego wektora i iloczynu wektorowego dwóch pozostałych:
+\begin{equation}
+    \boxed{\vect{a}\cdot(\vect{b}\times\vect{c}).}
+\end{equation}
+Wynikiem jest liczba, którą można obliczyć za pomocą wyznacznika
+\begin{equation}
+    \vect{a}\cdot(\vect{b}\times\vect{c})=
+    \begin{vmatrix}
+        a_1 & a_2 & a_3\\
+        b_1 & b_2 & b_3\\
+        c_1 & c_2 & c_3
+    \end{vmatrix}.
+\end{equation}
+Jego wartość bezwzględna odpowiada objętości równoległościanu rozpiętego na trzech wektorach. Znak iloczynu zależy od orientacji uporządkowanej trójki wektorów.
+
+Iloczyn mieszany jest równy zeru wtedy i tylko wtedy, gdy wektory są liniowo zależne, czyli współpłaszczyznowe (gdy przedstawimy je ze wspólnym początkiem). Współliniowość jest jedynie szczególnym przypadkiem tej sytuacji.
+
+\begin{przyklad}
+Dla $\vect{a}=[1,0,0]$, $\vect{b}=[0,2,0]$, $\vect{c}=[0,0,3]$ otrzymujemy
+\begin{equation*}
+    \vect{a}\cdot(\vect{b}\times\vect{c})=[1,0,0]\cdot[6,0,0]=6.
+\end{equation*}
+\end{przyklad}
+
+\subsection{Zastosowania rachunku wektorowego}
+
+Poniższe przykłady pokazują, jak za pomocą iloczynów wektorów rozwiązywać zagadnienia geometryczne i fizyczne.
+
+\subsubsection{Wyznaczanie kąta między wektorami}
+
+Z interpretacji geometrycznej iloczynu skalarnego wynika wzór
+\begin{equation}
+    \boxed{\cos\theta=\frac{\vect{a}\cdot\vect{b}}{\norm{\vect{a}}\norm{\vect{b}}}.}
+\end{equation}
+Dla dwóch niezerowych wektorów kąt znajdujemy, obliczając
+\begin{equation*}
+    \theta=\arccos\left(\frac{\vect{a}\cdot\vect{b}}{\norm{\vect{a}}\norm{\vect{b}}}\right).
+\end{equation*}
+
+\begin{przyklad}
+Dla $\vect{a}=[1,0]$, $\vect{b}=[1,1]$ mamy
+$\vect{a}\cdot\vect{b}=1$, $\norm{\vect{a}}=1$, $\norm{\vect{b}}=\sqrt{2}$. Zatem $\cos\theta=1/\sqrt{2}$, a więc $\theta=45^\circ$.
+\end{przyklad}
+
+\subsubsection{Sprawdzanie prostopadłości}
+
+Dwa niezerowe wektory są prostopadłe dokładnie wtedy, gdy
+\begin{equation}
+    \boxed{\vect{a}\cdot\vect{b}=0.}
+\end{equation}
+Nie musimy więc mierzyć kąta ani konstruować rysunku, aby sprawdzić prostopadłość. Wystarczy obliczyć iloczyn skalarny.
+
+\subsubsection{Rzut wektora na inny wektor}
+
+Rzut wektora $\vect{a}$ na kierunek niezerowego wektora $\vect{b}$ jest wektorem równoległym do $\vect{b}$, opisującym część wektora $\vect{a}$ wzdłuż tego kierunku. Wzór na rzut wektorowy ma postać
+\begin{equation}
+    \boxed{\proj_{\vect{b}}\vect{a}=
+    \frac{\vect{a}\cdot\vect{b}}{\norm{\vect{b}}^2}\vect{b},\qquad \vect{b}\ne\vect{0}.}
+\end{equation}
+Składowa $\vect{a}-\proj_{\vect{b}}\vect{a}$ jest prostopadła do $\vect{b}$.
+
+\begin{przyklad}
+Niech $\vect{a}=[3,4]$ i $\vect{b}=[2,0]$. Wówczas
+\begin{equation*}
+    \proj_{\vect{b}}\vect{a}=\frac{6}{4}[2,0]=[3,0].
+\end{equation*}
+\end{przyklad}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+\draw[os] (-1,0) -- (5,0) node[right] {$x$};
+\draw[os] (0,-1) -- (0,4) node[above] {$y$};
+\draw (1,0.07)--(1,-0.07) node[below=2pt,opis] {1};
+\draw (2,0.07)--(2,-0.07) node[below=2pt,opis] {2};
+\draw (3,0.07)--(3,-0.07) node[below=2pt,opis] {3};
+\draw (4,0.07)--(4,-0.07) node[below=2pt,opis] {4};
+\draw (0.07,1)--(-0.07,1) node[left=2pt,opis] {1};
+\draw (0.07,2)--(-0.07,2) node[left=2pt,opis] {2};
+\draw (0.07,3)--(-0.07,3) node[left=2pt,opis] {3};
+
+\draw[wektor] (0,0)--(4,0) node[right] {$\vect{b}$};
+\draw[wektorB] (0,0)--(3,3) node[above right] {$\vect{a}$};
+\draw[wektor] (0,0)--(3,0) node[below] {$\proj_{\vect{b}}\vect{a}$};
+\draw[pomoc] (3,3)--(3,0);
+\draw[zaznaczenie] (2.72,0)--(2.72,.28)--(3,.28);
+
+\end{tikzpicture}
+\caption{Rzut wektora na kierunek drugiego wektora.}
+\label{fig:rzut-wektora}
+\end{figure}
+
+\subsubsection{Praca siły}
+
+Jeżeli na ciało działa stała siła $\vect{F}=[F_x,F_y,F_z]$, a ciało doznaje przesunięcia $\vect{d}=[d_x,d_y,d_z]$, to praca wykonana przez tę siłę jest równa
+\begin{equation}
+    \boxed{W=\vect{F}\cdot\vect{d}=F_xd_x+F_yd_y+F_zd_z.}
+\end{equation}
+Dla niezerowej siły i przesunięcia można równoważnie zapisać
+\begin{equation*}
+    W=\norm{\vect{F}}\norm{\vect{d}}\cos\theta,
+\end{equation*}
+gdzie $\theta$ oznacza kąt między siłą i przesunięciem. Jednostką pracy w układzie SI jest dżul ($\mathrm{J}=\mathrm{N}\,\mathrm{m}$).
+
+\begin{przyklad}
+Stała siła $\vect{F}=[3,4,0]\,\mathrm{N}$ działa podczas przesunięcia
+$\vect{d}=[2,0,0]\,\mathrm{m}$. Praca wynosi
+\begin{equation*}
+    W=3\cdot2\,\mathrm{J}=6\,\mathrm{J}.
+\end{equation*}
+\end{przyklad}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+
+\draw[os] (-.5,0)--(5.3,0) node[right] {kierunek przesunięcia};
+\draw[figura] (1,.25) rectangle (2.2,1.2);
+\draw[wektor] (1.6,.7)--(4.3,.7) node[midway,below] {$\vect{d}$};
+\draw[wektorB] (1.6,.7)--(3.4,2.7) node[above right] {$\vect{F}$};
+\draw[zaznaczenie] (2.35,.7) arc[start angle=0,end angle=48,radius=.75];
+\node[opis] at (2.65,1.05) {$\theta$};
+\draw[pomoc] (3.4,2.7)--(3.4,.7);
+\node[opis] at (3.9,.25) {$F_{\parallel}$};
+\node[opis] at (1.6,.72) {ciało};
+
+\end{tikzpicture}
+\caption{Praca siły: znaczenie składowej równoległej do przesunięcia.}
+\label{fig:praca-sily}
+\end{figure}
+
+\subsubsection{Moment siły}
+
+Niech $\vect{r}$ będzie wektorem położenia punktu przyłożenia siły $\vect{F}$ względem punktu, względem którego obliczamy moment siły. Moment siły jest określony przez iloczyn wektorowy
+\begin{equation}
+    \boxed{\vect{M}=\vect{r}\times\vect{F}.}
+\end{equation}
+Jego moduł wynosi $\norm{\vect{M}}=\norm{\vect{r}}\norm{\vect{F}}\sin\theta$, gdzie $\theta$ jest kątem między niezerowymi wektorami $\vect{r}$ i $\vect{F}$. Zwrot momentu siły wyznacza reguła prawej dłoni. Jednostką momentu siły jest niutonometr ($\mathrm{N}\,\mathrm{m}$).
+
+\begin{przyklad}
+Dla $\vect{r}=[\tfrac12,0,0]\,\mathrm{m}$ i $\vect{F}=[0,20,0]\,\mathrm{N}$
+otrzymujemy $\vect{M}=[0,0,10]\,\mathrm{N}\,\mathrm{m}$.
+\end{przyklad}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+
+\draw[os] (-.4,0)--(4.5,0) node[right] {$x$};
+\draw[os] (0,-.4)--(0,3.8) node[above] {$y$};
+\draw[wektor] (0,0)--(2.7,1.1) node[midway,below] {$\vect{r}$};
+\draw[wektorB] (2.7,1.1)--(2.7,3.1) node[right] {$\vect{F}$};
+\draw[wektor] (0,0)--(0,3.1) node[left] {$\vect{M}=\vect{r}\times\vect{F}$};
+\fill[punkt] (0,0) circle (1.5pt) node[below left] {$O$};
+\fill[punktA] (2.7,1.1) circle (2pt);
+
+\end{tikzpicture}
+\caption{Moment siły jako iloczyn wektorowy ramienia i siły.}
+\label{fig:moment-sily}
+\end{figure}
+
+\subsubsection{Pole równoległoboku i trójkąta}
+
+Pole równoległoboku o bokach reprezentowanych przez wektory $\vect{a},\vect{b}\in\R^3$ jest równe modułowi ich iloczynu wektorowego:
+\begin{equation}
+    \boxed{S_{\mathrm{r}}=\norm{\vect{a}\times\vect{b}}.}
+\end{equation}
+Dla niezerowych wektorów $S_{\mathrm{r}}=\norm{\vect{a}}\norm{\vect{b}}\sin\theta$.
+Ponieważ przekątna dzieli równoległobok na dwa trójkąty o jednakowych polach, pole trójkąta rozpiętego na tych samych wektorach wynosi
+\begin{equation}
+    \boxed{S_{\mathrm{t}}=\frac12\norm{\vect{a}\times\vect{b}}.}
+\end{equation}
+Wzory te stosują się również do figur na płaszczyźnie $xy$, jeżeli wektory płaskie uzupełnimy trzecią składową równą zeru.
+
+\begin{przyklad}
+Dane są wektory $\vect{a}=[3,0,0]$, $\vect{b}=[1,2,0]$. Mamy
+$\vect{a}\times\vect{b}=[0,0,6]$. Pole równoległoboku wynosi $6$, a pole trójkąta $3$.
+\end{przyklad}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.82, transform shape]
+
+\coordinate (O) at (0,0); \coordinate (A) at (3.3,0); \coordinate (B) at (1.4,2.1); \coordinate (C) at (4.7,2.1);
+\draw[figura] (O)--(A)--(C)--(B)--cycle;
+\draw[wektor] (O)--(A) node[midway,below] {$\vect{a}$};
+\draw[wektorB] (O)--(B) node[midway,left] {$\vect{b}$};
+\draw[pomoc] (A)--(C); \draw[pomoc] (B)--(C);
+\draw[zaznaczenie] (.9,0) arc[start angle=0,end angle=56,radius=.9];
+\node[opis] at (1.1,.45) {$\theta$};
+\draw[<->,line width=.8pt] (4.95,0)--(4.95,2.1) node[midway,right] {$h=|b|\sin\theta$};
+\draw (O)--(C) node[midway,above right] {przekątna};
+
+\end{tikzpicture}
+\caption{Pole równoległoboku i trójkąta wyznaczonych przez dwa wektory.}
+\label{fig:pole-rownolegloboku}
+\end{figure}
+
+\subsubsection{Objętość równoległościanu}
+
+Iloczyn mieszany pozwala obliczyć objętość równoległościanu rozpiętego na trzech wektorach $\vect{a},\vect{b},\vect{c}$ wychodzących ze wspólnego punktu:
+\begin{equation}
+    \boxed{V_{\mathrm{r}}=\left|\vect{a}\cdot(\vect{b}\times\vect{c})\right|.}
+\end{equation}
+Wektor $\vect{b}\times\vect{c}$ jest prostopadły do podstawy, a jego długość jest równa polu tej podstawy. Iloczyn skalarny z $\vect{a}$ uwzględnia składową tego wektora prostopadłą do podstawy, czyli wysokość ze znakiem. Wartość bezwzględna zapewnia nieujemną objętość.
+
+W tym wzorze pionowe kreski oznaczają wartość bezwzględną liczby, a nie długość wektora.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.82, transform shape]
+
+\coordinate (O) at (0,0); \coordinate (B) at (2.8,0); \coordinate (C) at (1.1,1.2); \coordinate (D) at (0.8,2.5);
+\coordinate (BC) at (3.9,1.2); \coordinate (OD) at (0.8,2.5); \coordinate (BD) at (3.6,2.5); \coordinate (CD) at (1.9,3.7); \coordinate (top) at (4.7,3.7);
+\draw[figura] (O)--(B)--(BC)--(C)--cycle;
+\draw[figura] (O)--(D)--(CD)--(C);
+\draw[figura] (B)--(BD)--(top)--(BC);
+\draw[figura] (D)--(BD); \draw[figura] (CD)--(top);
+\draw[wektor] (O)--(B) node[midway,below] {$\vect{b}$};
+\draw[wektorB] (O)--(C) node[midway,left] {$\vect{c}$};
+\draw[wektor] (O)--(D) node[midway,left] {$\vect{a}$};
+\draw[pomoc] (0.2,1.3)--(4.2,1.3);
+\node[opis] at (4.1,1.55) {wysokość};
+
+\end{tikzpicture}
+\caption{Równoległościan rozpięty na trzech wektorach.}
+\label{fig:objetosc-rownolegloscianu}
+\end{figure}
+
+\subsubsection{Objętość czworościanu}
+
+Jeżeli trzy wektory $\vect{a},\vect{b},\vect{c}$ wychodzą ze wspólnego wierzchołka czworościanu, to jego objętość jest równa jednej szóstej objętości równoległościanu rozpiętego na tych wektorach:
+\begin{equation}
+    \boxed{V_{\mathrm{cz}}=\frac16\left|\vect{a}\cdot(\vect{b}\times\vect{c})\right|.}
+\end{equation}
+Współczynnik $1/6$ wynika z tego, że podstawa czworościanu jest trójkątem o polu równym połowie pola podstawy równoległościanu, a objętość ostrosłupa stanowi jedną trzecią iloczynu pola podstawy i wysokości.
+
+\begin{przyklad}
+Dla $\vect{a}=[1,0,0]$, $\vect{b}=[0,2,0]$, $\vect{c}=[0,0,3]$ wartość bezwzględna iloczynu mieszanego wynosi $6$. Odpowiadający im równoległościan ma objętość $6$, a czworościan objętość $1$.
+\end{przyklad}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.88, transform shape]
+
+\coordinate (O) at (0,0); \coordinate (A) at (3.5,0); \coordinate (B) at (1.2,1.3); \coordinate (C) at (1.1,3);
+\draw[figura] (O)--(A)--(B)--cycle;
+\draw[figura] (O)--(C)--(A);
+\draw[figura] (B)--(C);
+\draw[wektor] (O)--(A) node[midway,below] {$\vect{a}$};
+\draw[wektorB] (O)--(B) node[midway,above left] {$\vect{b}$};
+\draw[wektor] (O)--(C) node[midway,left] {$\vect{c}$};
+\node[punkt, label=below left:$O$] at (O) {};
+\node[punktA,label=below right:$A$] at (A) {};
+\node[punktA,label=right:$B$] at (B) {};
+\node[punktA,label=above:$C$] at (C) {};
+
+\end{tikzpicture}
+\caption{Czworościan wyznaczony przez trzy wektory o wspólnym początku.}
+\label{fig:czworoscian}
+\end{figure}
+
+\subsubsection{Sprawdzanie współpłaszczyznowości trzech wektorów}
+
+Jeżeli trzy wektory w przestrzeni $\R^3$ mają wspólny początek, możemy sprawdzić, czy leżą w jednej płaszczyźnie, obliczając ich iloczyn mieszany:
+\begin{equation}
+    \boxed{\vect{a}\cdot(\vect{b}\times\vect{c})=0
+    \quad\Longleftrightarrow\quad
+    \vect{a},\vect{b},\vect{c}\ \text{są współpłaszczyznowe}.}
+\end{equation}
+Warunek ten jest równoważny liniowej zależności wektorów. Gdy iloczyn mieszany jest różny od zera, wektory rozpinają przestrzeń trójwymiarową.
+
+\begin{przyklad}
+Wektory $\vect{a}=[1,0,0]$, $\vect{b}=[0,1,0]$ i $\vect{c}=[1,1,0]$ są współpłaszczyznowe, ponieważ wszystkie leżą w płaszczyźnie $xy$. Nie są jednak wszystkie współliniowe. Ich iloczyn mieszany jest równy zeru, a ponadto $\vect{c}=\vect{a}+\vect{b}$, co bezpośrednio wykazuje ich liniową zależność.
+\end{przyklad}
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.78, transform shape]
+
+\begin{scope}
+\draw[os] (-.2,0)--(2.7,0) node[right] {$x$};
+\draw[os] (0,-.2)--(0,2.4) node[above] {$y$};
+\draw[wektor] (0,0)--(1.8,0) node[below] {$\vect{a}$};
+\draw[wektorB] (0,0)--(0,1.8) node[left] {$\vect{b}$};
+\draw[wektor] (0,0)--(1.8,1.8) node[above right] {$\vect{c}$};
+\node[font=\bfseries] at (1.1,2.7) {Współpłaszczyznowe};
+\end{scope}
+\begin{scope}[xshift=4.5cm]
+\draw[os] (-.2,0)--(2.7,0) node[right] {$x$};
+\draw[os] (0,-.2)--(0,2.4) node[above] {$z$};
+\draw[wektor] (0,0)--(1.8,0) node[below] {$\vect{a}$};
+\draw[wektorB] (0,0)--(0,1.8) node[left] {$\vect{b}$};
+\draw[wektor] (0,0)--(1.3,1.1) node[above right] {$\vect{c}$};
+\node[font=\bfseries] at (1.1,2.7) {Niewspółpłaszczyznowe};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Porównanie trzech wektorów współpłaszczyznowych i niewspółpłaszczyznowych.}
+\label{fig:wspolplaszczyznowosc}
+\end{figure}
+
+\section*{Podsumowanie}
+\addcontentsline{toc}{section}{Podsumowanie}
+
+W geometrii analitycznej położenia punktów opisujemy współrzędnymi, a relacje geometryczne wyrażamy za pomocą działań algebraicznych. Rachunek wektorowy pozwala wyznaczać odległości, kąty, rzuty, pola i objętości, a także opisywać wielkości fizyczne, takie jak praca i moment siły.
+
+Warto zapamiętać: iloczyn skalarny daje liczbę, iloczyn wektorowy w trzech wymiarach daje wektor, a iloczyn mieszany daje objętość ze znakiem zależnym od orientacji. W obliczeniach należy również rozróżniać współrzędne punktu, składowe wektora oraz bazę, względem której zostały zapisane.
+
+\end{document}
